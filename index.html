@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZMART — Tokyo Subculture & Art Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #131316;
+      --bg-card: #1B1B1F;
+      --bg-card-hover: #222227;
+      --border: #2A2A30;
+      --text-primary: #F4F4F6;
+      --text-secondary: #8E8E98;
+      --accent-purple: #8B46FF;
+      --accent-lime: #DFFF2B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(19, 19, 22, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent-purple);
+      border-radius: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .currency-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .currency-btn:hover {
+      border-color: var(--text-secondary);
+    }
+
+    /* Sub-bar / Filter */
+    .toolbar {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 24px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab:hover {
+      color: var(--text-primary);
+      border-color: #44444E;
+    }
+
+    .tab.active {
+      background: var(--text-primary);
+      color: var(--bg-main);
+      border-color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .shipping-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Product Grid */
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 24px 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      header, .toolbar, main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #3E3E48;
+      background-color: var(--bg-card-hover);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-color: #18181C;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .placeholder-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      background: radial-gradient(circle at 30% 30%, #24242B, #16161A);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .badge-test {
+      background-color: var(--accent-lime);
+      color: #111111;
+    }
+
+    .badge-limited {
+      background-color: var(--accent-purple);
+      color: #FFFFFF;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .artist-name {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .buy-btn {
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: 0.15s;
+      display: inline-block;
+    }
+
+    .buy-btn:hover {
+      background-color: var(--accent-lime);
+      color: #111111;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .human-tag {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <span class="brand-dot"></span>
+      ZMART
+    </a>
+    <div class="header-actions">
+      <button class="currency-btn" id="currencyToggle">JPY ¥ / USD $</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" data-cat="all">ALL</button>
+      <button class="tab" data-cat="print">ART PRINTS</button>
+      <button class="tab" data-cat="apparel">APPAREL</button>
+      <button class="tab" data-cat="goods">GOODS / ZINE</button>
+    </div>
+    <div class="shipping-note">WORLDWIDE SHIPPING FROM TOKYO · POWERED BY STRIPE</div>
+  </div>
+
+  <main>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    <div class="human-tag">100% HUMAN-MADE ART · NO AI-GENERATED ARTWORK</div>
+    <div>© 2026 ZMART TOKYO</div>
+  </footer>
+
+  <script>
+    const STRIPE_TEST_LINK = "https://buy.stripe.com/test_eVq4gzgRBeImeNYavocEw00";
+
+    const products = [
+      {
+        id: 1,
+        artist: "ZMART ARCHIVE",
+        title: "Zmart test item (Sandbox Checkout)",
+        category: "goods",
+        priceJPY: 1200,
+        badge: "TEST LIVE",
+        badgeType: "test",
+        image: "", // 後から画像URLを入れる場所
+        stripeUrl: STRIPE_TEST_LINK
+      },
+      {
+        id: 2,
+        artist: "@kuro_illust_jp",
+        title: "SUBWAY GHOST A3 Archival Print",
+        category: "print",
+        priceJPY: 4800,
+        badge: "LIMITED",
+        badgeType: "limited",
+        image: "",
+        stripeUrl: STRIPE_TEST_LINK
+      },
+      {
+        id: 3,
+        artist: "@mori_pixel",
+        title: "TOKYO MIDNIGHT Heavyweight Tee",
+        category: "apparel",
+        priceJPY: 6500,
+        badge: "",
+        badgeType: "",
+        image: "",
+        stripeUrl: STRIPE_TEST_LINK
+      },
+      {
+        id: 4,
+        artist: "@nana_zine",
+        title: "ERROR 404 Artbook / ZINE (48p)",
+        category: "goods",
+        priceJPY: 2800,
+        badge: "LIMITED",
+        badgeType: "limited",
+        image: "",
+        stripeUrl: STRIPE_TEST_LINK
+      },
+      {
+        id: 5,
+        artist: "@rei_cyber",
+        title: "ACID SIGNAL Acrylic Stand",
+        category: "goods",
+        priceJPY: 2200,
+        badge: "",
+        badgeType: "",
+        image: "",
+        stripeUrl: STRIPE_TEST_LINK
+      },
+      {
+        id: 6,
+        artist: "@sato_works",
+        title: "SHIBUYA RAIN Giclée Print",
+        category: "print",
+        priceJPY: 5500,
+        badge: "",
+        badgeType: "",
+        image: "",
+        stripeUrl: STRIPE_TEST_LINK
+      },
+      {
+        id: 7,
+        artist: "@yuki_draw",
+        title: "VOID HOODIE (Charcoal Black)",
+        category: "apparel",
+        priceJPY: 9800,
+        badge: "LIMITED",
+        badgeType: "limited",
+        image: "",
+        stripeUrl: STRIPE_TEST_LINK
+      },
+      {
+        id: 8,
+        artist: "@akira_ink",
+        title: "HOLOGRAM STICKER PACK (5pcs)",
+        category: "goods",
+        priceJPY: 1500,
+        badge: "",
+        badgeType: "",
+        image: "",
+        stripeUrl: STRIPE_TEST_LINK
+      }
+    ];
+
+    let currentCurrency = "JPY";
+    let currentCategory = "all";
+    const JPY_TO_USD = 0.0067; // 概算表示レート（実際の決済はStripe側で自動処理）
+
+    const grid = document.getElementById("productGrid");
+    const currencyBtn = document.getElementById("currencyToggle");
+    const tabs = document.querySelectorAll(".tab");
+
+    function formatPrice(jpy) {
+      if (currentCurrency === "JPY") {
+        return "¥" + jpy.toLocaleString();
+      } else {
+        const usd = Math.ceil(jpy * JPY_TO_USD);
+        return "$" + usd + " USD";
+      }
+    }
+
+    function render() {
+      const filtered = currentCategory === "all"
+        ? products
+        : products.filter(p => p.category === currentCategory);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="thumb">
+            ${item.badge ? `<span class="badge badge-${item.badgeType}">${item.badge}</span>` : ""}
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.title}" />`
+              : `<div class="placeholder-art">
+                   <div style="color:#F4F4F6;font-weight:700;margin-bottom:4px;">ARTWORK</div>
+                   <div>${item.artist}</div>
+                 </div>`
+            }
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="artist-name">${item.artist}</div>
+              <h2 class="item-title">${item.title}</h2>
+            </div>
+            <div class="card-footer">
+              <span class="price">${formatPrice(item.priceJPY)}</span>
+              <a href="${item.stripeUrl}" target="_blank" rel="noopener noreferrer" class="buy-btn">BUY</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    currencyBtn.addEventListener("click", () => {
+      currentCurrency = currentCurrency === "JPY" ? "USD" : "JPY";
+      render();
+    });
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentCategory = tab.dataset.cat;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
