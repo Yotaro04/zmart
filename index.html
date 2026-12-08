@@ -1,781 +1,250 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZMART — TOKYO INDIE ART & CULTURE SELECT SHOP</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Climate Crisis (Logo), Montserrat (Currency/Prices), Noto Sans JP (Japanese text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Montserrat:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            zblack: '#0D0D0D',
-            zcard: '#161616',
-            zborder: '#242424',
-            zpurple: '#DE9CFF',
-            zpurpleHover: '#E8B8FF',
-            zgray: '#8A8A8A'
-          },
-          fontFamily: {
-            logo: ['"Climate Crisis"', 'sans-serif'],
-            montserrat: ['"Montserrat"', 'sans-serif'],
-            jp: ['"Noto Sans JP"', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Montserrat:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    /* Base styling matching the deep matte black neo-brutalist aesthetic */
+    :root {
+      --bg: #0D0D0D;
+      --surface: #141414;
+      --accent: #DE9CFF;
+      --text: #FFFFFF;
+      --muted: #888888;
+      --border: #262626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: #0D0D0D;
-      color: #FFFFFF;
+      background-color: var(--bg);
+      color: var(--text);
       font-family: 'Noto Sans JP', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    /* Ultra-tight, heavy custom ZMART wordmark using Climate Crisis */
-    .zmart-logo {
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
       font-family: 'Climate Crisis', sans-serif;
+      font-size: 28px;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .currency-btn {
+      font-family: 'Montserrat', sans-serif;
       font-weight: 400;
-      letter-spacing: -0.04em;
-      transform: scaleY(0.86);
-      transform-origin: left center;
+      font-size: 13px;
+      color: var(--text);
+      background: transparent;
+      border: 1.5px solid var(--text);
+      border-radius: 999px;
+      padding: 6px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .currency-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0D0D0D;
+    }
+
+    .cart-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    /* Main Teaser Area */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .status-badge {
       display: inline-block;
-      line-height: 0.92;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #0D0D0D;
+      background: var(--accent);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 32px;
     }
 
-    /* Crisp card hover transition */
-    .product-card {
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
-      border: 1px solid transparent;
-    }
-    .product-card:hover {
-      transform: translateY(-4px);
-      border-color: #DE9CFF;
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
     }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
+    .desc-en {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      color: #CCCCCC;
+      line-height: 1.7;
+      margin-bottom: 16px;
     }
-    ::-webkit-scrollbar-track {
-      background: #0D0D0D;
+
+    .desc-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 48px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #2C2C2C;
-      border-radius: 9999px;
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #DE9CFF;
+
+    .cta-btn {
+      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+      color: #0D0D0D;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0px #FFFFFF;
+    }
+
+    .cta-btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .cta-btn.secondary:hover {
+      background: var(--text);
+      color: #0D0D0D;
+      box-shadow: 4px 4px 0px var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      header, footer {
+        padding: 20px;
+      }
+      .logo {
+        font-size: 22px;
+      }
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-zpurple selection:text-zblack">
+<body>
 
-  <!-- =====================================================================
-       HEADER (Faithful to screenshot: Left ZMART logo, Right Currency Pill + Cart)
-       ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-zblack/95 backdrop-blur-sm border-b border-zborder">
-    <div class="max-w-[1380px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
-      <!-- Brand Wordmark -->
-      <a href="#" onclick="resetView(event)" class="zmart-logo text-zpurple text-3xl sm:text-[38px] select-none hover:opacity-90 transition-opacity" aria-label="ZMART Home">
-        ZMART
-      </a>
-
-      <!-- Right Controls: Pill Currency Switcher + Minimalist Line Cart Icon -->
-      <div class="flex items-center gap-4 sm:gap-5">
-        <!-- Currency Switcher Pill (Montserrat Regular 400) -->
-        <button
-          id="currencyBtn"
-          onclick="cycleCurrency()"
-          title="Switch Currency (JPY / USD / EUR)"
-          class="font-montserrat text-xs sm:text-[13px] font-normal tracking-wider text-white border border-white rounded-full px-4 py-1.5 hover:border-zpurple hover:text-zpurple active:scale-95 transition-all cursor-pointer select-none"
-        >
-          ¥ JPY
-        </button>
-
-        <!-- Minimalist Line-Art Cart Button -->
-        <button
-          onclick="toggleCart(true)"
-          aria-label="Open Cart"
-          class="relative p-2 text-white hover:text-zpurple transition-colors cursor-pointer"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="20" r="1.5"></circle>
-            <circle cx="18" cy="20" r="1.5"></circle>
-            <path d="M2.5 3.5H5.5L7.6 14.5C7.75 15.3 8.45 15.9 9.25 15.9H17.8C18.55 15.9 19.2 15.38 19.4 14.65L21.2 7.5H6.3"></path>
-          </svg>
-          <!-- Cart Count Pill Badge -->
-          <span
-            id="cartCountBadge"
-            class="hidden absolute -top-0.5 -right-1 bg-zpurple text-zblack font-montserrat text-[10px] font-semibold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center"
-          >
-            0
-          </span>
-        </button>
-      </div>
+  <header>
+    <a href="#" class="logo">ZMART</a>
+    <div class="header-actions">
+      <button class="currency-btn" id="currencyToggle">¥ JPY</button>
+      <button class="cart-btn" aria-label="Cart" onclick="alert('Cart is currently empty. First drop coming soon!')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <!-- =====================================================================
-       MAIN PRODUCT GRID (4-Column Desktop Grid matching screenshot proportions)
-       ===================================================================== -->
-  <main class="flex-1 max-w-[1380px] w-full mx-auto px-5 sm:px-10 py-10 sm:py-14">
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-      <!-- Product Cards injected dynamically via JS -->
+  <main>
+    <div class="status-badge">FIRST DROP COMING SOON</div>
+    <h1>CURATED JAPANESE<br>INDIE ART & GOODS.</h1>
+    <p class="desc-en">
+      Direct from Tokyo independent creators to fans worldwide.<br>
+      No middlemen. Physical art prints, ZINEs, and merch.
+    </p>
+    <p class="desc-jp">
+      日本のインディーズクリエイターの作品・グッズを世界中のファンへ直接届ける越境セレクトショップ。<br>
+      現在、第1弾ラインナップの公開に向けて参加クリエイター様を募集中です。
+    </p>
+    <div class="cta-group">
+      <!-- ↓ 自分のXアカウントURLに書き換えて使ってください -->
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">FOR CREATORS / X (DM)</a>
     </div>
   </main>
 
-  <!-- =====================================================================
-       MINIMALIST FOOTER (Understated, zero clutter, Creator CTA)
-       ===================================================================== -->
-  <footer class="border-t border-zborder mt-12">
-    <div class="max-w-[1380px] mx-auto px-5 sm:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zgray font-montserrat">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-        <span class="text-white font-semibold tracking-wider">ZMART</span>
-        <span>TOKYO INDIE ART & CULTURE SELECT SHOP — WORLDWIDE SHIPPING</span>
-      </div>
-
-      <div class="flex items-center gap-5">
-        <button
-          onclick="openCreatorModal()"
-          class="text-zpurple hover:underline font-jp font-bold cursor-pointer"
-        >
-          FOR CREATORS / 作家募集
-        </button>
-        <a href="#x-official" onclick="showToast('Official X: @zmart_tokyo (Ready to launch!)')" class="hover:text-white transition-colors">
-          X (TWITTER)
-        </a>
-        <a href="#ig-official" onclick="showToast('Official Instagram: @zmart.tokyo')" class="hover:text-white transition-colors">
-          INSTAGRAM
-        </a>
-      </div>
-    </div>
+  <footer>
+    <span>© 2026 ZMART TOKYO</span>
+    <span>WORLDWIDE SHIPPING</span>
   </footer>
 
-  <!-- =====================================================================
-       PRODUCT DETAIL MODAL (Neo-Brutalist Dark Sheet)
-       ===================================================================== -->
-  <div
-    id="productModal"
-    class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-    onclick="if(event.target === this) closeProductModal()"
-  >
-    <div class="bg-zcard border border-zpurple w-full max-w-3xl overflow-hidden shadow-2xl animate-fadeIn">
-      <!-- Modal Top Bar -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zborder bg-zblack">
-        <span id="modalEditionTag" class="font-montserrat text-xs font-semibold text-zpurple tracking-wider">LIMITED EDITION OF 50</span>
-        <button
-          onclick="closeProductModal()"
-          class="font-montserrat text-xs text-zgray hover:text-white px-2 py-1 cursor-pointer"
-        >
-          [ CLOSE × ]
-        </button>
-      </div>
-
-      <!-- Modal Content -->
-      <div class="grid grid-cols-1 md:grid-cols-2">
-        <!-- Left: Crisp White Square Artwork Preview -->
-        <div id="modalArtworkContainer" class="bg-white aspect-square w-full flex items-center justify-center p-6">
-          <!-- SVG artwork injected here -->
-        </div>
-
-        <!-- Right: Creator & Product Details -->
-        <div class="p-6 sm:p-8 flex flex-col justify-between bg-zcard">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <h2 id="modalArtist" class="font-jp text-xl sm:text-2xl font-bold text-white">作家名</h2>
-              <span id="modalHandle" class="font-montserrat text-xs text-zgray">@artist</span>
-            </div>
-            <p id="modalCategory" class="font-jp text-sm text-zgray mb-5">アートポスター</p>
-
-            <div class="border-t border-b border-zborder py-4 my-4 space-y-2 text-xs font-montserrat text-gray-300">
-              <div class="flex justify-between">
-                <span class="text-zgray">FORMAT</span>
-                <span id="modalFormat">A3 Giclée Print (297 × 420mm)</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-zgray">PAPER</span>
-                <span id="modalPaper">Takeo Tant 200kg Fine Paper</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-zgray">ORIGIN</span>
-                <span>TOKYO, JAPAN</span>
-              </div>
-            </div>
-
-            <p id="modalDescription" class="font-jp text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
-              作品の説明文がここに入ります。
-            </p>
-          </div>
-
-          <div class="pt-2">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-montserrat text-xs text-zgray">PRICE (TAX INCL.)</span>
-              <span id="modalPricePill" class="bg-zpurple text-zblack font-montserrat font-semibold text-sm px-4 py-1 rounded-full">
-                ¥4400
-              </span>
-            </div>
-
-            <button
-              id="modalAddToCartBtn"
-              class="w-full bg-zpurple hover:bg-zpurpleHover active:scale-[0.99] text-zblack font-montserrat font-semibold text-sm py-3.5 rounded-full transition-all cursor-pointer"
-            >
-              ADD TO CART →
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       SLIDE-OVER CART DRAWER (Guest Checkout - No Login Required)
-       ===================================================================== -->
-  <div
-    id="cartDrawerOverlay"
-    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex justify-end"
-    onclick="if(event.target === this) toggleCart(false)"
-  >
-    <div class="bg-zblack border-l border-zborder w-full max-w-md h-full flex flex-col justify-between">
-      <!-- Drawer Header -->
-      <div class="px-6 py-5 border-b border-zborder flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="font-montserrat font-semibold text-sm tracking-wider text-white">YOUR CART</span>
-          <span id="drawerItemCount" class="font-montserrat font-semibold text-xs text-zpurple">(0)</span>
-        </div>
-        <button
-          onclick="toggleCart(false)"
-          class="font-montserrat text-xs text-zgray hover:text-white px-2 py-1 cursor-pointer"
-        >
-          [ CLOSE × ]
-        </button>
-      </div>
-
-      <!-- Cart Items List -->
-      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
-        <!-- Items injected via JS -->
-      </div>
-
-      <!-- Cart Footer / Guest Checkout Summary -->
-      <div id="cartFooter" class="p-6 border-t border-zborder bg-zcard space-y-4">
-        <div class="space-y-1.5 font-montserrat text-xs">
-          <div class="flex justify-between text-zgray">
-            <span>SHIPPING (EMS / DHL WORLDWIDE)</span>
-            <span id="cartShippingText" class="font-semibold">¥1500</span>
-          </div>
-          <div class="flex justify-between text-white text-sm font-semibold pt-2 border-t border-zborder">
-            <span>TOTAL</span>
-            <span id="cartTotalText" class="text-zpurple font-semibold">¥0</span>
-          </div>
-        </div>
-
-        <button
-          onclick="handleGuestCheckout()"
-          class="w-full bg-zpurple hover:bg-zpurpleHover active:scale-[0.99] text-zblack font-montserrat font-semibold text-sm py-3.5 rounded-full transition-all cursor-pointer"
-        >
-          GUEST CHECKOUT (NO LOGIN) →
-        </button>
-        <p class="text-[11px] font-montserrat text-center text-zgray">
-          APPLE PAY / STRIPE / CREDIT CARD ACCEPTED
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       CREATOR SUBMISSION MODAL (For Japanese Indie Creators)
-       ===================================================================== -->
-  <div
-    id="creatorModal"
-    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
-    onclick="if(event.target === this) closeCreatorModal()"
-  >
-    <div class="bg-zcard border border-zpurple w-full max-w-lg p-6 sm:p-8 space-y-5">
-      <div class="flex items-center justify-between border-b border-zborder pb-3">
-        <span class="font-jp text-xs text-zpurple font-bold">FOR CREATORS / 作家募集</span>
-        <button onclick="closeCreatorModal()" class="font-montserrat text-xs text-zgray hover:text-white cursor-pointer">[ × ]</button>
-      </div>
-
-      <div class="space-y-3 font-jp">
-        <h3 class="text-lg sm:text-xl font-bold text-white">
-          あなたの作品を、そのままの熱量で世界のファンへ。
-        </h3>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          ZMARTは、日本のインディーズクリエイターと世界中のファンを直接つなぐ越境セレクトショップです。面倒な英語対応・グッズ印刷・海外発送・カスタマーサポートはすべてZMARTが担当し、クリエイターに正当な利益を還元します。
-        </p>
-        <div class="bg-zblack border border-zborder p-4 font-jp text-xs space-y-1.5 text-gray-300">
-          <p class="text-zpurple font-bold">✓ 初期費用・在庫リスク ゼロ</p>
-          <p class="text-zpurple font-bold">✓ 高精細アートプリント / ZINE / ステッカー制作</p>
-          <p class="text-zpurple font-bold">✓ 売上レベニューシェア（透明な還元率）</p>
-        </div>
-      </div>
-
-      <form onsubmit="submitCreatorInquiry(event)" class="space-y-3">
-        <div>
-          <label class="block font-montserrat text-[11px] text-zgray mb-1">CREATOR NAME / X (TWITTER) ID</label>
-          <input
-            type="text"
-            required
-            placeholder="@your_x_handle"
-            class="w-full bg-zblack border border-zborder focus:border-zpurple outline-none px-3.5 py-2.5 text-sm text-white font-montserrat"
-          />
-        </div>
-        <div>
-          <label class="block font-montserrat text-[11px] text-zgray mb-1">PORTFOLIO / PIXIV / BOOTH URL</label>
-          <input
-            type="url"
-            required
-            placeholder="https://..."
-            class="w-full bg-zblack border border-zborder focus:border-zpurple outline-none px-3.5 py-2.5 text-sm text-white font-montserrat"
-          />
-        </div>
-        <button
-          type="submit"
-          class="w-full bg-zpurple hover:bg-zpurpleHover text-zblack font-jp font-bold text-xs py-3.5 rounded-full transition-all cursor-pointer mt-2"
-        >
-          SEND PORTFOLIO / 応募・相談を送る →
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       CUSTOM TOAST NOTIFICATION (Replaces browser alert)
-       ===================================================================== -->
-  <div
-    id="toastBox"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200"
-  >
-    <div id="toastMessage" class="bg-zpurple text-zblack font-montserrat text-xs font-semibold px-5 py-2.5 rounded-full shadow-lg">
-      ADDED TO CART
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       APPLICATION LOGIC & CURATED INDIE ART DATA
-       ===================================================================== -->
   <script>
-    // 1. Currency Configuration (JPY base -> USD / EUR conversion)
-    const currencies = [
-      { code: 'JPY', symbol: '¥', label: '¥ JPY', rate: 1, decimals: 0 },
-      { code: 'USD', symbol: '$', label: '$ USD', rate: 1 / 146.6, decimals: 0 },
-      { code: 'EUR', symbol: '€', label: '€ EUR', rate: 1 / 157.1, decimals: 0 }
-    ];
-    let currentCurrencyIndex = 0;
-
-    function formatPrice(jpyAmount) {
-      const curr = currencies[currentCurrencyIndex];
-      const converted = Math.round(jpyAmount * curr.rate);
-      return `${curr.symbol}${converted}`;
-    }
-
-    // 2. Curated Indie Japanese Creators & Products (Matching screenshot layout)
-    // First card preserves the exact placeholder/template feel ("作家名 / アートポスター / ¥4400")
-    // followed by curated Tokyo indie art pieces with crisp vector art on pure white squares.
-    const products = [
-      {
-        id: 'art-01',
-        artist: '作家名',
-        handle: '@tokyo_indie_01',
-        category: 'アートポスター',
-        priceJPY: 4400,
-        edition: 'LIMITED EDITION OF 50',
-        format: 'A3 Fine Art Print (297 × 420mm)',
-        paper: 'Arches Velin Museum Rag 250g',
-        description: '東京のインディーズシーンから生まれた限定アートポスター。高精細ジークレー印刷で原画の筆致と鮮やかな発色を完全再現。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-          </svg>
-        `
-      },
-      {
-        id: 'art-02',
-        artist: 'KURO-NEKO // 黒猫',
-        handle: '@kuroneko_zine',
-        category: 'アートポスター',
-        priceJPY: 4400,
-        edition: 'SIGNED EDITION OF 30',
-        format: 'A3 Giclée Print (297 × 420mm)',
-        paper: 'Takeo Tant 200kg',
-        description: '深夜の渋谷とサイバーパンクな記憶をテーマにしたモノクローム・グラフィックポスター。直筆サイン＆エディションナンバー入り。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-            <circle cx="150" cy="145" r="78" fill="#0D0D0D"/>
-            <polygon points="88,95 102,42 135,78" fill="#0D0D0D"/>
-            <polygon points="212,95 198,42 165,78" fill="#0D0D0D"/>
-            <ellipse cx="122" cy="142" rx="14" ry="8" fill="#DE9CFF"/>
-            <ellipse cx="178" cy="142" rx="14" ry="8" fill="#DE9CFF"/>
-            <rect x="72" y="238" width="156" height="16" fill="#0D0D0D"/>
-            <text x="150" y="250" font-family="monospace" font-size="10" font-weight="bold" fill="#DE9CFF" text-anchor="middle">MIDNIGHT TOKYO // 02</text>
-          </svg>
-        `
-      },
-      {
-        id: 'art-03',
-        artist: 'MOMO_ACID',
-        handle: '@momo_acid_art',
-        category: 'リソグラフ ZINE',
-        priceJPY: 4400,
-        edition: 'FIRST PRINT // 100 COPIES',
-        format: 'B5 Risograph ZINE (24 Pages)',
-        paper: 'Retro Insatsu JAM Thick Paper',
-        description: '蛍光ピンクとブラックの2色刷りリソグラフで制作された24ページの個人アートブック。1冊ごとに異なるインクの風合いが楽しめます。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-            <rect x="65" y="45" width="170" height="210" fill="#0D0D0D"/>
-            <rect x="75" y="55" width="150" height="190" fill="#DE9CFF"/>
-            <circle cx="150" cy="135" r="44" fill="#0D0D0D"/>
-            <path d="M128 142 Q150 165 172 142" stroke="#DE9CFF" stroke-width="5" fill="none"/>
-            <circle cx="135" cy="125" r="5" fill="#DE9CFF"/>
-            <circle cx="165" cy="125" r="5" fill="#DE9CFF"/>
-            <text x="150" y="215" font-family="monospace" font-size="13" font-weight="bold" fill="#0D0D0D" text-anchor="middle">ACID ZINE #01</text>
-          </svg>
-        `
-      },
-      {
-        id: 'art-04',
-        artist: 'REIJI TAKAHASHI',
-        handle: '@reiji_glitch',
-        category: 'アートポスター',
-        priceJPY: 4400,
-        edition: 'LIMITED EDITION OF 40',
-        format: 'A3 Silkscreen Print',
-        paper: 'Kent 220kg Matte White',
-        description: '90年代の日本のブラウン管テレビと都市のノイズを再構築したシルクスクリーン作品。海外のストリートアートファンからも高い人気を誇る一枚。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-            <rect x="55" y="65" width="190" height="145" rx="14" fill="#0D0D0D"/>
-            <rect x="70" y="80" width="130" height="115" rx="6" fill="#FFFFFF"/>
-            <rect x="70" y="112" width="130" height="18" fill="#DE9CFF"/>
-            <rect x="70" y="152" width="130" height="10" fill="#0D0D0D"/>
-            <circle cx="222" cy="105" r="9" fill="#DE9CFF"/>
-            <circle cx="222" cy="135" r="9" fill="#FFFFFF"/>
-            <line x1="115" y1="65" x2="85" y2="35" stroke="#0D0D0D" stroke-width="5"/>
-            <line x1="185" y1="65" x2="215" y2="35" stroke="#0D0D0D" stroke-width="5"/>
-            <text x="150" y="242" font-family="monospace" font-size="11" font-weight="bold" fill="#0D0D0D" text-anchor="middle">NO SIGNAL // SHINJUKU</text>
-          </svg>
-        `
-      },
-      {
-        id: 'art-05',
-        artist: 'YUME // 夢遊病',
-        handle: '@yumeyubyo_jp',
-        category: 'アートポスター',
-        priceJPY: 4400,
-        edition: 'LIMITED EDITION OF 50',
-        format: 'A3 Fine Art Print',
-        paper: 'Japanese Washi Hybrid 180g',
-        description: '浮世絵の構図と現代のサブカルチャー少女像を融合させたネオジャパネスク作品。和紙の質感を活かした特殊紙に印刷。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-            <polygon points="150,45 245,235 55,235" fill="none" stroke="#0D0D0D" stroke-width="6"/>
-            <circle cx="150" cy="155" r="42" fill="#DE9CFF"/>
-            <circle cx="150" cy="155" r="18" fill="#0D0D0D"/>
-            <line x1="45" y1="155" x2="255" y2="155" stroke="#0D0D0D" stroke-width="3"/>
-          </svg>
-        `
-      },
-      {
-        id: 'art-06',
-        artist: 'KAI_SYSTEM',
-        handle: '@kai_sys_tokyo',
-        category: 'ステッカーパック (6枚組)',
-        priceJPY: 4400,
-        edition: 'OPEN ARCHIVE EDITION',
-        format: 'Die-Cut Vinyl Stickers (Weatherproof)',
-        paper: 'Heavy Matte PVC + Hologram',
-        description: 'PCやスケートボードに貼れる耐水・高耐久のダイカットステッカー6枚セット。ネオンラベンダーのホログラム仕様を含む限定パック。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-            <rect x="52" y="75" width="95" height="55" rx="27.5" fill="#0D0D0D" transform="rotate(-12 100 102)"/>
-            <text x="100" y="107" font-family="monospace" font-size="12" font-weight="bold" fill="#DE9CFF" text-anchor="middle" transform="rotate(-12 100 102)">RAW IP</text>
-            <rect x="135" y="140" width="115" height="65" fill="#DE9CFF" stroke="#0D0D0D" stroke-width="4" transform="rotate(8 192 172)"/>
-            <text x="192" y="177" font-family="monospace" font-size="13" font-weight="bold" fill="#0D0D0D" text-anchor="middle" transform="rotate(8 192 172)">TOKYO 2026</text>
-          </svg>
-        `
-      },
-      {
-        id: 'art-07',
-        artist: 'SORROW_BOY',
-        handle: '@sorrow_boy_99',
-        category: 'アートポスター',
-        priceJPY: 4400,
-        edition: 'LIMITED EDITION OF 35',
-        format: 'A3 Giclée Print (297 × 420mm)',
-        paper: 'Hahnemühle Photo Rag 308g',
-        description: '感情の揺らぎを太いインクラインだけで表現したミニマル・ドローイング。ミュージアムグレードの厚手コットンペーパーを使用。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-            <rect x="75" y="55" width="150" height="190" fill="none" stroke="#0D0D0D" stroke-width="6"/>
-            <path d="M95 110 C120 75, 180 75, 205 110" stroke="#0D0D0D" stroke-width="6" fill="none"/>
-            <circle cx="122" cy="135" r="7" fill="#0D0D0D"/>
-            <circle cx="178" cy="135" r="7" fill="#0D0D0D"/>
-            <path d="M122 145 L122 185" stroke="#DE9CFF" stroke-width="6" stroke-linecap="round"/>
-            <line x1="125" y1="205" x2="175" y2="205" stroke="#0D0D0D" stroke-width="6"/>
-          </svg>
-        `
-      },
-      {
-        id: 'art-08',
-        artist: 'ZERO_GRAVITY',
-        handle: '@0g_collective',
-        category: 'グラフィック Tシャツ',
-        priceJPY: 4400,
-        edition: 'HEAVYWEIGHT 7.4oz // S-XL',
-        format: '100% Cotton Boxy Fit Tee',
-        paper: 'Silkscreen Ink on Black Body',
-        description: '7.4オンスのヘビーウェイトボディにフロント・バックプリントを施した限定Tシャツ。東京のインディーズコレクティブによるデザイン。',
-        svgArt: `
-          <svg viewBox="0 0 300 300" class="w-full h-full">
-            <rect width="300" height="300" fill="#FFFFFF"/>
-            <path d="M95 65 L125 55 Q150 72 175 55 L205 65 L245 105 L220 130 L198 110 L198 240 L102 240 L102 110 L80 130 L55 105 Z" fill="#0D0D0D"/>
-            <rect x="122" y="115" width="56" height="24" rx="12" fill="#DE9CFF"/>
-            <text x="150" y="131" font-family="monospace" font-size="10" font-weight="bold" fill="#0D0D0D" text-anchor="middle">ZMART</text>
-          </svg>
-        `
-      }
-    ];
-
-    // 3. Cart State
-    let cart = [];
-
-    // 4. Render Product Grid (Faithful to user screenshot layout)
-    function renderProductGrid() {
-      const grid = document.getElementById('productGrid');
-      grid.innerHTML = products.map((item) => `
-        <article
-          onclick="openProductModal('${item.id}')"
-          class="product-card bg-zcard flex flex-col cursor-pointer group"
-        >
-          <!-- Top Pure White Square Image Box -->
-          <div class="bg-white aspect-square w-full overflow-hidden relative">
-            <div class="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
-              ${item.svgArt}
-            </div>
-          </div>
-
-          <!-- Bottom Dark Info Bar matching screenshot -->
-          <div class="px-4 py-3.5 bg-zcard flex items-center justify-between gap-3">
-            <div class="min-w-0 font-jp">
-              <h3 class="text-white font-bold text-[15px] leading-snug truncate">
-                ${item.artist}
-              </h3>
-              <p class="text-zgray text-xs mt-0.5 truncate">
-                ${item.category}
-              </p>
-            </div>
-
-            <!-- Neon Lavender Price Pill (Montserrat SemiBold 600) -->
-            <span class="shrink-0 bg-zpurple group-hover:bg-zpurpleHover text-zblack font-montserrat font-semibold text-xs sm:text-[13px] px-3.5 py-1 rounded-full transition-colors">
-              ${formatPrice(item.priceJPY)}
-            </span>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // 5. Currency Switcher Handler
-    function cycleCurrency() {
-      currentCurrencyIndex = (currentCurrencyIndex + 1) % currencies.length;
-      const curr = currencies[currentCurrencyIndex];
-      document.getElementById('currencyBtn').textContent = curr.label;
-      renderProductGrid();
-      renderCart();
-
-      // Update modal price if currently open
-      if (activeModalProduct) {
-        document.getElementById('modalPricePill').textContent = formatPrice(activeModalProduct.priceJPY);
-      }
-      showToast(`CURRENCY: ${curr.label}`);
-    }
-
-    // 6. Product Detail Modal Logic
-    let activeModalProduct = null;
-
-    function openProductModal(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-      activeModalProduct = product;
-
-      document.getElementById('modalEditionTag').textContent = product.edition;
-      document.getElementById('modalArtworkContainer').innerHTML = product.svgArt;
-      document.getElementById('modalArtist').textContent = product.artist;
-      document.getElementById('modalHandle').textContent = product.handle;
-      document.getElementById('modalCategory').textContent = product.category;
-      document.getElementById('modalFormat').textContent = product.format;
-      document.getElementById('modalPaper').textContent = product.paper;
-      document.getElementById('modalDescription').textContent = product.description;
-      document.getElementById('modalPricePill').textContent = formatPrice(product.priceJPY);
-
-      const addBtn = document.getElementById('modalAddToCartBtn');
-      addBtn.onclick = () => {
-        addToCart(product.id);
-        closeProductModal();
-      };
-
-      document.getElementById('productModal').classList.remove('hidden');
-    }
-
-    function closeProductModal() {
-      document.getElementById('productModal').classList.add('hidden');
-      activeModalProduct = null;
-    }
-
-    // 7. Cart Logic (Guest Checkout)
-    function addToCart(productId) {
-      const existing = cart.find(item => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: productId, qty: 1 });
-      }
-      renderCart();
-      showToast('ADDED TO CART');
-    }
-
-    function updateQty(productId, delta) {
-      const idx = cart.findIndex(item => item.id === productId);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
-      renderCart();
-    }
-
-    function renderCart() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      const badge = document.getElementById('cartCountBadge');
-      const drawerCount = document.getElementById('drawerItemCount');
-
-      drawerCount.textContent = `(${totalItems})`;
-      if (totalItems > 0) {
-        badge.textContent = totalItems;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-
-      const container = document.getElementById('cartItemsContainer');
-      const footer = document.getElementById('cartFooter');
-
-      if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
-            <p class="font-montserrat text-xs text-zgray">YOUR CART IS EMPTY.</p>
-            <button onclick="toggleCart(false)" class="font-montserrat font-semibold text-xs text-zpurple underline cursor-pointer">
-              EXPLORE ARTWORKS →
-            </button>
-          </div>
-        `;
-        footer.classList.add('hidden');
-        return;
-      }
-
-      footer.classList.remove('hidden');
-
-      let subtotalJPY = 0;
-      container.innerHTML = cart.map(entry => {
-        const product = products.find(p => p.id === entry.id);
-        subtotalJPY += product.priceJPY * entry.qty;
-        return `
-          <div class="bg-zcard border border-zborder p-3.5 flex items-center gap-4">
-            <div class="w-16 h-16 bg-white shrink-0 overflow-hidden">
-              ${product.svgArt}
-            </div>
-            <div class="flex-1 min-w-0 font-jp">
-              <h4 class="text-sm font-bold text-white truncate">${product.artist}</h4>
-              <p class="text-xs text-zgray truncate">${product.category}</p>
-              <p class="font-montserrat text-xs text-zpurple font-semibold mt-1">${formatPrice(product.priceJPY)}</p>
-            </div>
-            <div class="flex items-center border border-zborder font-montserrat text-xs">
-              <button onclick="updateQty('${product.id}', -1)" class="px-2.5 py-1 text-zgray hover:text-white cursor-pointer">-</button>
-              <span class="px-2 text-white font-semibold">${entry.qty}</span>
-              <button onclick="updateQty('${product.id}', 1)" class="px-2.5 py-1 text-zgray hover:text-white cursor-pointer">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const shippingJPY = 1500;
-      document.getElementById('cartShippingText').textContent = formatPrice(shippingJPY);
-      document.getElementById('cartTotalText').textContent = formatPrice(subtotalJPY + shippingJPY);
-    }
-
-    function toggleCart(open) {
-      const overlay = document.getElementById('cartDrawerOverlay');
-      if (open) {
-        renderCart();
-        overlay.classList.remove('hidden');
-      } else {
-        overlay.classList.add('hidden');
-      }
-    }
-
-    function handleGuestCheckout() {
-      cart = [];
-      renderCart();
-      toggleCart(false);
-      showToast('GUEST CHECKOUT READY (STRIPE / APPLE PAY)');
-    }
-
-    // 8. Creator Inquiry Modal Logic
-    function openCreatorModal() {
-      document.getElementById('creatorModal').classList.remove('hidden');
-    }
-
-    function closeCreatorModal() {
-      document.getElementById('creatorModal').classList.add('hidden');
-    }
-
-    function submitCreatorInquiry(e) {
-      e.preventDefault();
-      e.target.reset();
-      closeCreatorModal();
-      showToast('PORTFOLIO SENT! WE WILL DM YOU SOON.');
-    }
-
-    // 9. Utilities (Toast & Reset)
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      const text = document.getElementById('toastMessage');
-      text.textContent = msg;
-      box.classList.remove('opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    function resetView(e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Initialize Storefront on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      renderProductGrid();
-      renderCart();
+    const currencies = ['¥ JPY', '$ USD', '€ EUR'];
+    let idx = 0;
+    const btn = document.getElementById('currencyToggle');
+    btn.addEventListener('click', () => {
+      idx = (idx + 1) % currencies.length;
+      btn.textContent = currencies[idx];
     });
   </script>
+
 </body>
 </html>
