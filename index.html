@@ -52,41 +52,6 @@
       line-height: 1;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .currency-btn {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      font-size: 13px;
-      color: var(--text);
-      background: transparent;
-      border: 1.5px solid var(--text);
-      border-radius: 999px;
-      padding: 6px 16px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .currency-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #0D0D0D;
-    }
-
-    .cart-btn {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      padding: 4px;
-    }
-
     /* Main Teaser Area */
     main {
       max-width: 760px;
@@ -159,6 +124,18 @@
       box-shadow: 4px 4px 0px #FFFFFF;
     }
 
+    /* 2つ目のボタン(枠線だけ) */
+    .cta-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .cta-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* Footer */
     footer {
       padding: 28px 40px;
@@ -190,44 +167,30 @@
 
   <header>
     <a href="#" class="logo">Z-MART</a>
-    <div class="header-actions">
-      <button class="currency-btn" id="currencyToggle">¥ JPY</button>
-      <button class="cart-btn" aria-label="Cart" onclick="alert('Cart is currently empty. First drop coming soon!')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-      </button>
-    </div>
+    <!-- カートと通貨ボタンは、販売開始まで非表示にしています -->
   </header>
 
   <main>
-    <div class="status-badge">FIRST DROP COMING SOON</div>
-    <h1>CURATED JAPANESE<br>INDIE ART & GOODS.</h1>
+    <div class="status-badge">FIRST EDITION COMING SOON</div>
+    <h1>ART GOODS FROM JAPAN.</h1>
+    <p class="desc-en">
+      Original works by Japanese independent artists.<br>
+    </p>
     <p class="desc-jp">
-      日本のインディーズクリエイターの作品・グッズを海外のファンへ販売するオンラインセレクトショップ。<br>
-      現在、第1弾ラインナップの公開に向けて参加クリエイター様を募集中です。
+      日本のインディーズ作家のオリジナル作品を、世界へ届けるセレクトショップ。<br>
+      現在、第1弾エディションに向けて参加作家さまを募集しています(オリジナル作品のみ)。
     </p>
     <div class="cta-group">
-      <!-- ↓ 自分のXアカウントURLに書き換えて使ってください -->
-      <a href="https://x.com/zmarttokyo/" target="_blank" rel="noopener noreferrer" class="cta-btn">FOR CREATORS / X (DM)</a>
+      <!-- ↓ メールアドレスが決まったら、2か所の hello@example.com を書き換えてください -->
+      <a href="mailto:hello@example.com?subject=Z-MART%20%E4%BD%9C%E5%AE%B6%E5%8B%9F%E9%9B%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" class="cta-btn">FOR ARTISTS / MAIL</a>
+      <a href="https://x.com/zmarttokyo/" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">X (DM)</a>
     </div>
+    <p class="cta-note">お問い合わせ:zmart.tokyo@gmail.com</p>
   </main>
 
   <footer>
     <span>© 2026 Z-MART</span>
   </footer>
-
-  <script>
-    const currencies = ['¥ JPY', '$ USD', '€ EUR'];
-    let idx = 0;
-    const btn = document.getElementById('currencyToggle');
-    btn.addEventListener('click', () => {
-      idx = (idx + 1) % currencies.length;
-      btn.textContent = currencies[idx];
-    });
-  </script>
 
 </body>
 </html>
