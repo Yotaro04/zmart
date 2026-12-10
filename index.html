@@ -1,20 +1,40 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Z-MART</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Montserrat:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z-MART | Curated Japanese Indie Art Prints</title>
+  <meta name="description" content="日本のインディーズ作家の作品を最高品質ジークレー版画で世界のファンへ届けるアートショップ。" />
+
+  <!-- ファビコン（ブラウザのタブに表示されるZアイコン） -->
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+
+  <!-- OGP設定（XやInstagramでURLをシェアした時のカード表示） -->
+  <meta property="og:title" content="Z-MART | Curated Japanese Indie Art Prints" />
+  <meta property="og:description" content="日本のインディーズ作家の作品を最高品質ジークレー版画で世界のファンへ届けるアートショップ。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zmart.vercel.app/" />
+  <meta property="og:image" content="https://zmart.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@zmarttokyo" />
+  <meta name="twitter:title" content="Z-MART | Curated Japanese Indie Art Prints" />
+  <meta name="twitter:description" content="Curated Japanese Indie Art Prints. Printed on Hahnemühle Photo Rag 308gsm. Worldwide Shipping." />
+  <meta name="twitter:image" content="https://zmart.vercel.app/logo.png" />
+
+  <!-- Google Fonts: Climate Crisis / Montserrat / Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #0D0D0D;
-      --surface: #141414;
-      --accent: #9D8DF1;
-      --text: #FFFFFF;
-      --muted: #888888;
-      --border: #262626;
+      --bg-color: #0D0D0D;
+      --accent-color: #9D8DF1;
+      --accent-hover: #B2A5F7;
+      --text-main: #FFFFFF;
+      --text-muted: #9E9E9E;
+      --border-color: #262626;
     }
 
     * {
@@ -24,9 +44,9 @@
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -34,131 +54,129 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    /* ヘッダー */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 40px;
-      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border-color);
     }
 
     .logo {
       font-family: 'Climate Crisis', sans-serif;
-      font-size: 28px;
-      color: var(--accent);
+      font-size: 1.5rem;
+      color: var(--accent-color);
       text-decoration: none;
-      letter-spacing: -0.02em;
-      line-height: 1;
+      letter-spacing: 0.03em;
     }
 
-    /* Main Teaser Area */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .currency-pill {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      border: 1px solid #444;
+      border-radius: 999px;
+      padding: 6px 14px;
+      letter-spacing: 0.05em;
+    }
+
+    .cart-icon {
+      width: 22px;
+      height: 22px;
+      stroke: var(--text-main);
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    /* メインコンテンツ */
     main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 80px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 60px 24px;
     }
 
     .status-badge {
-      display: inline-block;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 12px;
-      letter-spacing: 0.08em;
+      background-color: var(--accent-color);
       color: #0D0D0D;
-      background: var(--accent);
-      padding: 6px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      padding: 7px 20px;
       border-radius: 999px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
     }
 
     h1 {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: clamp(28px, 5vw, 48px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      font-size: clamp(2rem, 5.2vw, 3.8rem);
+      line-height: 1.12;
+      letter-spacing: 0.02em;
       margin-bottom: 24px;
+      text-transform: uppercase;
     }
 
-    .desc-en {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      font-size: 15px;
-      color: #CCCCCC;
-      line-height: 1.7;
-      margin-bottom: 16px;
-    }
-
-    .desc-jp {
+    .sub-copy-ja {
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 48px;
+      font-size: clamp(0.875rem, 1.5vw, 1rem);
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: 580px;
+      margin-bottom: 40px;
     }
 
-    .cta-group {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .cta-btn {
-      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 999px;
-      border: 2px solid var(--accent);
-      background: var(--accent);
+    .cta-button {
+      display: inline-block;
+      background-color: var(--accent-color);
       color: #0D0D0D;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .cta-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0px #FFFFFF;
-    }
-
-    /* 2つ目のボタン(枠線だけ) */
-    .cta-btn.secondary {
-      background: transparent;
-      color: var(--accent);
-    }
-
-    .cta-note {
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      padding: 28px 40px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 18px 40px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cta-button:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* フッター */
+    footer {
+      padding: 20px 32px;
+      border-top: 1px solid var(--border-color);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      color: #666;
     }
 
     @media (max-width: 600px) {
       header, footer {
-        padding: 20px;
+        padding: 16px 20px;
       }
       .logo {
-        font-size: 22px;
+        font-size: 1.25rem;
       }
-      footer {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
+      .cta-button {
+        padding: 16px 32px;
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -166,30 +184,34 @@
 <body>
 
   <header>
-    <a href="#" class="logo">Z-MART</a>
-    <!-- カートと通貨ボタンは、販売開始まで非表示にしています -->
+    <a href="/" class="logo">Z-MART</a>
+    <div class="header-right">
+      <span class="currency-pill">¥ JPY</span>
+      <svg class="cart-icon" viewBox="0 0 24 24" aria-label="Cart">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+    </div>
   </header>
 
   <main>
-    <div class="status-badge">OPENING SOON</div>
-    <h1>CURATED JAPANESE INDIE ART PRINTS.</h1>
-    <p class="desc-en">
-      Original works by Japanese independent artists.<br>
+    <div class="status-badge">COMING SOON</div>
+    <h1>
+      CURATED JAPANESE<br />
+      INDIE ART PRINTS.
+    </h1>
+    <p class="sub-copy-ja">
+      日本のインディーズ作家の作品を最高品質ジークレー版画で世界のファンへ届けるアートショップ。<br />
+      現在、第1弾ラインナップの公開に向けて参加クリエイター様を募集中です。
     </p>
-    <p class="desc-jp">
-      日本のインディーズ作家の作品を最高級ジークレー版画で世界のファンへ届ける越境アートショップ。<br>
-      現在、第1弾参加クリエイター様を募集中です。
-    </p>
-    <div class="cta-group">
-      <!-- ↓ メールアドレスが決まったら、2か所の hello@example.com を書き換えてください -->
-      <a href="mailto:zmart.tokyo@gmail.com?subject=Z-MART%20%E4%BD%9C%E5%AE%B6%E5%8B%9F%E9%9B%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" class="cta-btn">FOR ARTISTS / MAIL</a>
-      <a href="https://x.com/zmarttokyo/" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">X (DM)</a>
-    </div>
-    <p class="cta-note">お問い合わせ:zmart.tokyo@gmail.com</p>
+    <a href="https://x.com/zmarttokyo" target="_blank" rel="noopener noreferrer" class="cta-button">
+      FOR CREATORS / X (DM)
+    </a>
   </main>
 
   <footer>
-    <span>© 2026 Z-MART</span>
+    © 2026 Z-MART
   </footer>
 
 </body>
