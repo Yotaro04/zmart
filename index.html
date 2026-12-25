@@ -3,269 +3,503 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Z-MART | Curated Japanese Subculture & Indie Art Goods</title>
-  <meta name="description" content="A Tokyo-based select shop curating independent Japanese art goods, zines, and subculture items. Shipped worldwide." />
+  <title>Z-MART — zmart.tokyo</title>
 
-  <!-- ファビコン -->
-  <link rel="icon" type="image/png" href="/logo.png" />
-  <link rel="apple-touch-icon" href="/logo.png" />
-
-  <!-- OGP(英語メイン) -->
-  <meta property="og:title" content="Z-MART | Curated Japanese Subculture & Indie Art Goods" />
-  <meta property="og:description" content="A Tokyo-based select shop curating independent Japanese art goods, zines, and subculture items. Shipped worldwide." />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="ja_JP" />
-  <meta property="og:url" content="https://zmart.tokyo/" />
-  <meta property="og:image" content="https://zmart.tokyo/logo.png" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:site" content="@zmarttokyo" />
-  <meta name="twitter:title" content="Z-MART | Curated Japanese Subculture & Indie Art Goods" />
-  <meta name="twitter:description" content="Curated Japanese subculture & indie art goods shop based in Tokyo. Worldwide shipping." />
-  <meta name="twitter:image" content="https://zmart.tokyo/logo.png" />
-
-  <!-- Google Fonts -->
+  <!-- Load only Climate Crisis and Press Start 2P from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
-    :root {
-      --bg-color: #0D0D0D;
-      --accent-color: #9D8DF1;
-      --accent-hover: #B2A5F7;
-      --text-main: #FFFFFF;
-      --text-muted: #9E9E9E;
-      --text-faint: #6E6E6E;
-      --border-color: #262626;
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #0D0D0D;
+      color: #FFFFFF;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ヘッダー */
-    header {
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 32px;
-      border-bottom: 1px solid var(--border-color);
+      padding: 20px 28px;
+      background-color: #0D0D0D;
+      z-index: 30;
     }
 
     .logo {
       font-family: 'Climate Crisis', sans-serif;
-      font-size: 1.5rem;
-      color: var(--accent-color);
+      color: #A894FF;
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      line-height: 1;
       text-decoration: none;
-      letter-spacing: 0.03em;
+      user-select: none;
     }
 
-    .header-right { display: flex; align-items: center; gap: 16px; }
-
-    /* 通貨切り替え(JPY / USD) */
-    .currency-toggle {
+    .header-actions {
       display: flex;
-      border: 1px solid #444;
-      border-radius: 999px;
-      overflow: hidden;
+      align-items: center;
+      gap: 16px;
     }
-    .currency-toggle button {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+
+    /* Currency Selector */
+    .currency-wrapper {
+      position: relative;
+    }
+
+    .currency-btn {
+      border: 1px solid rgba(255, 255, 255, 0.4);
       background: transparent;
-      color: var(--text-muted);
-      border: none;
+      color: #FFFFFF;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
       padding: 6px 12px;
-      cursor: pointer;
-    }
-    .currency-toggle button[aria-pressed="true"] {
-      background: var(--text-main);
-      color: var(--bg-color);
-    }
-
-    .cart-icon {
-      width: 22px; height: 22px;
-      stroke: var(--text-main); fill: none; stroke-width: 1.8;
-    }
-
-    /* メイン */
-    main {
-      flex: 1;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .currency-btn:hover {
+      border-color: #A894FF;
+    }
+
+    .currency-btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .currency-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .currency-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      list-style: none;
+      min-width: 84px;
+      display: none;
+      z-index: 40;
+    }
+
+    .currency-menu.is-open {
+      display: block;
+    }
+
+    .currency-option {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      text-align: left;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .currency-option:hover {
+      background-color: #A894FF;
+      color: #0D0D0D;
+    }
+
+    /* Cart Button */
+    .cart-btn {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: transparent;
+      color: #FFFFFF;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 60px 24px;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
-    .status-badge {
-      background-color: var(--accent-color);
+    .cart-btn:hover {
+      border-color: #A894FF;
+      color: #A894FF;
+    }
+
+    .cart-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Marquee Banner */
+    .marquee-banner {
+      width: 100%;
+      background-color: #A894FF;
       color: #0D0D0D;
-      font-weight: 800;
-      font-size: 0.75rem;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-banner:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding-right: 40px;
+      white-space: nowrap;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Main Product Grid */
+    .grid-container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 28px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .product-slot {
+      aspect-ratio: 3 / 4;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 24px;
+      background: transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .product-slot:hover {
+      border-color: rgba(168, 148, 255, 0.6);
+      color: rgba(168, 148, 255, 0.8);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .site-header {
+        padding: 16px 20px;
+      }
+
+      .logo {
+        font-size: 26px;
+      }
+
+      .grid-container {
+        padding: 32px 20px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Cart Drawer & Backdrop */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 50;
+    }
+
+    .cart-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 340px;
+      max-width: 90vw;
+      height: 100vh;
+      background-color: #111111;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .cart-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cart-title {
+      font-size: 13px;
       letter-spacing: 0.12em;
-      padding: 7px 20px;
-      border-radius: 999px;
-      margin-bottom: 28px;
-      text-transform: uppercase;
+      color: #FFFFFF;
     }
 
-    h1 {
-      font-weight: 800;
-      font-size: clamp(2rem, 5.2vw, 3.8rem);
-      line-height: 1.12;
-      letter-spacing: 0.02em;
-      margin-bottom: 20px;
-      text-transform: uppercase;
+    .cart-close-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: color 0.2s ease;
     }
 
-    /* 「なぜここで買うか」の一言 */
-    .tagline {
-      font-weight: 600;
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--accent-color);
-      letter-spacing: 0.02em;
-      margin-bottom: 16px;
+    .cart-close-btn:hover {
+      color: #A894FF;
     }
 
-    .sub-copy-en {
-      font-weight: 500;
-      font-size: clamp(0.9rem, 1.5vw, 1rem);
-      color: var(--text-muted);
-      line-height: 1.75;
-      max-width: 560px;
-      margin-bottom: 18px;
+    .cart-drawer-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
     }
 
-    /* 日本語はサブ。文節の途中で折り返さないようにする */
-    .sub-copy-ja {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: clamp(0.8rem, 1.3vw, 0.9rem);
-      color: var(--text-faint);
-      line-height: 1.9;
-      max-width: 560px;
-      margin-bottom: 40px;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
-    .sub-copy-ja .phrase { display: inline-block; }
-
-    .cta-button {
-      display: inline-block;
-      background-color: var(--accent-color);
-      color: #0D0D0D;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      padding: 18px 40px;
-      border-radius: 999px;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    .cta-button:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-2px);
+    .cart-empty-text {
+      font-size: 13px;
+      color: #777777;
+      letter-spacing: 0.04em;
     }
 
-    .cta-note {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 0.78rem;
-      color: var(--text-faint);
-      margin-top: 14px;
+    .cart-drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* フッター */
-    footer {
-      padding: 20px 32px;
-      border-top: 1px solid var(--border-color);
-      font-size: 0.75rem;
-      color: #666;
-    }
-
-    @media (max-width: 600px) {
-      header, footer { padding: 16px 20px; }
-      .logo { font-size: 1.25rem; }
-      .cta-button { padding: 16px 32px; font-size: 0.8rem; }
+    .checkout-btn {
+      width: 100%;
+      padding: 12px 16px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.35);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      cursor: not-allowed;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <a href="/" class="logo">Z-MART</a>
-    <div class="header-right">
-      <div class="currency-toggle" role="group" aria-label="Currency">
-        <button type="button" data-currency="JPY" aria-pressed="true">¥ JPY</button>
-        <button type="button" data-currency="USD" aria-pressed="false">$ USD</button>
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="logo">Z-MART</a>
+
+    <div class="header-actions">
+      <!-- Currency Selector -->
+      <div class="currency-wrapper" id="currency-wrapper">
+        <button
+          type="button"
+          class="currency-btn"
+          id="currency-btn"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span id="currency-label">USD</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <ul class="currency-menu" id="currency-menu" role="listbox">
+          <li><button type="button" class="currency-option" data-currency="USD">USD</button></li>
+          <li><button type="button" class="currency-option" data-currency="JPY">JPY</button></li>
+          <li><button type="button" class="currency-option" data-currency="EUR">EUR</button></li>
+        </ul>
       </div>
-      <svg class="cart-icon" viewBox="0 0 24 24" aria-label="Cart">
-        <circle cx="9" cy="21" r="1"></circle>
-        <circle cx="20" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-      </svg>
+
+      <!-- Cart Button -->
+      <button type="button" class="cart-btn" id="cart-btn" aria-label="Open Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main>
-    <div class="status-badge">Coming Soon</div>
+  <!-- Marquee Banner -->
+  <div class="marquee-banner" aria-label="Promotional banner">
+    <div class="marquee-track">
+      <!-- First half -->
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <!-- Duplicate half for seamless -50% loop -->
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
+    </div>
+  </div>
 
-    <h1>
-      Curated Japanese<br />
-      Subculture &amp; Indie Goods.
-    </h1>
-
-    <p class="tagline">Tokyo's underground art scene, shipped to you.</p>
-
-    <p class="sub-copy-en">
-      A Tokyo-based select shop curating independent Japanese art goods,
-      zines, and subculture items. Shipped worldwide.
-    </p>
-
-    <p class="sub-copy-ja" lang="ja">
-      <span class="phrase">東京発、日本のサブカルチャーと</span><span class="phrase">インディーズ作家のアートグッズを</span><span class="phrase">世界へ届けるセレクトショップ。</span><br />
-      <span class="phrase">現在、オープンに向けて</span><span class="phrase">お取り扱いクリエイター・作品を募集中です。</span>
-    </p>
-
-    <a href="https://x.com/zmarttokyo" target="_blank" rel="noopener noreferrer" class="cta-button">
-      For Creators / X (DM)
-    </a>
+  <!-- Main Product Grid -->
+  <main class="grid-container">
+    <div class="product-grid">
+      <div class="product-slot" aria-label="Empty product slot 1">+</div>
+      <div class="product-slot" aria-label="Empty product slot 2">+</div>
+      <div class="product-slot" aria-label="Empty product slot 3">+</div>
+      <div class="product-slot" aria-label="Empty product slot 4">+</div>
+    </div>
   </main>
 
-  <footer>
-    © 2026 Z-MART
-  </footer>
+  <!-- Cart Backdrop Overlay -->
+  <div class="cart-overlay" id="cart-overlay"></div>
 
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <span class="cart-title">CART (0)</span>
+      <button type="button" class="cart-close-btn" id="cart-close-btn">CLOSE</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <p class="cart-empty-text">Your cart is empty</p>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <button type="button" class="checkout-btn" disabled>CHECKOUT</button>
+    </div>
+  </aside>
+
+  <!-- Interactive JavaScript -->
   <script>
-    // 通貨切り替え(今は表示だけ。商品が並んだら価格表示に使う)
     (function () {
-      var buttons = document.querySelectorAll('.currency-toggle button');
-      function setCurrency(cur) {
-        buttons.forEach(function (b) {
-          b.setAttribute('aria-pressed', b.dataset.currency === cur ? 'true' : 'false');
-        });
-        try { localStorage.setItem('zmart-currency', cur); } catch (e) {}
+      // Currency dropdown
+      const currencyWrapper = document.getElementById('currency-wrapper');
+      const currencyBtn = document.getElementById('currency-btn');
+      const currencyMenu = document.getElementById('currency-menu');
+      const currencyLabel = document.getElementById('currency-label');
+      const currencyOptions = document.querySelectorAll('.currency-option');
+
+      function setCurrencyMenu(open) {
+        currencyMenu.classList.toggle('is-open', open);
+        currencyBtn.setAttribute('aria-expanded', String(open));
       }
-      var saved = null;
-      try { saved = localStorage.getItem('zmart-currency'); } catch (e) {}
-      if (saved === 'JPY' || saved === 'USD') setCurrency(saved);
-      buttons.forEach(function (b) {
-        b.addEventListener('click', function () { setCurrency(b.dataset.currency); });
+
+      currencyBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = currencyMenu.classList.contains('is-open');
+        setCurrencyMenu(!isOpen);
+      });
+
+      currencyOptions.forEach(function (option) {
+        option.addEventListener('click', function () {
+          currencyLabel.textContent = option.getAttribute('data-currency');
+          setCurrencyMenu(false);
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!currencyWrapper.contains(e.target)) {
+          setCurrencyMenu(false);
+        }
+      });
+
+      // Cart drawer
+      const cartBtn = document.getElementById('cart-btn');
+      const cartCloseBtn = document.getElementById('cart-close-btn');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartOverlay = document.getElementById('cart-overlay');
+
+      function setCartOpen(open) {
+        cartDrawer.classList.toggle('is-open', open);
+        cartOverlay.classList.toggle('is-open', open);
+        cartDrawer.setAttribute('aria-hidden', String(!open));
+      }
+
+      cartBtn.addEventListener('click', function () {
+        setCartOpen(true);
+      });
+
+      cartCloseBtn.addEventListener('click', function () {
+        setCartOpen(false);
+      });
+
+      cartOverlay.addEventListener('click', function () {
+        setCartOpen(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setCurrencyMenu(false);
+          setCartOpen(false);
+        }
       });
     })();
   </script>
-
 </body>
 </html>
