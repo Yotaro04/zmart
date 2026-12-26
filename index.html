@@ -1,505 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Z-MART — zmart.tokyo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemro Sibetzer</title>
+<meta name="description" content="Prints by artists from Japan. Based in Tokyo.">
+<meta property="og:title" content="Nemro Sibetzer">
+<meta property="og:description" content="Prints by artists from Japan. Based in Tokyo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fff'/%3E%3Cpath d='M9 24V8l14 16V8' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--sub:#6b6b6b;--box:#f6f6f6;--side:clamp(20px,6.4vw,96px)}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:400 14px/1.6 Montserrat,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
 
-  <!-- Load only Climate Crisis and Press Start 2P from Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Press+Start+2P&display=swap"
-    rel="stylesheet"
-  />
+header{position:sticky;top:0;z-index:2;height:70px;background:#fff;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:0 12px}
+.icon{width:48px;height:48px;display:grid;place-items:center}
+.icon svg{width:24px;height:24px;stroke:#000;stroke-width:1.5;fill:none}
+.logo{justify-self:center;line-height:0}
+.logo svg{height:21px;width:auto}
 
-  <style>
-    /* Reset & Base Styles */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+.hero{height:min(56vh,520px);background:var(--box);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
 
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      background-color: #0D0D0D;
-      color: #FFFFFF;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+main{padding:64px var(--side) 120px}
+h1{font-size:16px;font-weight:500;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 12px}
+.frame{aspect-ratio:241/307;background:var(--box);display:grid;place-items:center}
+.frame img{max-width:78%;max-height:78%;display:block;box-shadow:0 1px 2px #0002,0 8px 20px #0001}
+.work h2{font-size:14px;font-weight:500;margin-top:14px}
+.work p{color:var(--sub);font-size:13px}
+.buy{display:inline-block;margin-top:10px;padding:10px 0;font-weight:500;text-underline-offset:4px}
 
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 28px;
-      background-color: #0D0D0D;
-      z-index: 30;
-    }
+footer{padding:0 var(--side) 48px;color:var(--sub);font-size:12px}
 
-    .logo {
-      font-family: 'Climate Crisis', sans-serif;
-      color: #A894FF;
-      font-size: 32px;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      text-decoration: none;
-      user-select: none;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    /* Currency Selector */
-    .currency-wrapper {
-      position: relative;
-    }
-
-    .currency-btn {
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      background: transparent;
-      color: #FFFFFF;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 13px;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .currency-btn:hover {
-      border-color: #A894FF;
-    }
-
-    .currency-btn svg {
-      width: 14px;
-      height: 14px;
-      transition: transform 0.2s ease;
-    }
-
-    .currency-btn[aria-expanded="true"] svg {
-      transform: rotate(180deg);
-    }
-
-    .currency-menu {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      background: #141414;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      list-style: none;
-      min-width: 84px;
-      display: none;
-      z-index: 40;
-    }
-
-    .currency-menu.is-open {
-      display: block;
-    }
-
-    .currency-option {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #FFFFFF;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 13px;
-      text-align: left;
-      padding: 8px 12px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .currency-option:hover {
-      background-color: #A894FF;
-      color: #0D0D0D;
-    }
-
-    /* Cart Button */
-    .cart-btn {
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      background: transparent;
-      color: #FFFFFF;
-      padding: 6px 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cart-btn:hover {
-      border-color: #A894FF;
-      color: #A894FF;
-    }
-
-    .cart-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* Marquee Banner */
-    .marquee-banner {
-      width: 100%;
-      background-color: #A894FF;
-      color: #0D0D0D;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 8px 0;
-      user-select: none;
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 22s linear infinite;
-    }
-
-    .marquee-banner:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    .marquee-item {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      padding-right: 40px;
-      white-space: nowrap;
-    }
-
-    @keyframes marquee {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    /* Main Product Grid */
-    .grid-container {
-      width: 100%;
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 48px 28px;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-    }
-
-    .product-slot {
-      aspect-ratio: 3 / 4;
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.25);
-      font-size: 24px;
-      background: transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .product-slot:hover {
-      border-color: rgba(168, 148, 255, 0.6);
-      color: rgba(168, 148, 255, 0.8);
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 900px) {
-      .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 500px) {
-      .site-header {
-        padding: 16px 20px;
-      }
-
-      .logo {
-        font-size: 26px;
-      }
-
-      .grid-container {
-        padding: 32px 20px;
-      }
-
-      .product-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-
-    /* Cart Drawer & Backdrop */
-    .cart-overlay {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 50;
-    }
-
-    .cart-overlay.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .cart-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 340px;
-      max-width: 90vw;
-      height: 100vh;
-      background-color: #111111;
-      border-left: 1px solid rgba(255, 255, 255, 0.15);
-      transform: translateX(100%);
-      transition: transform 0.28s ease;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cart-drawer.is-open {
-      transform: translateX(0);
-    }
-
-    .cart-drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .cart-title {
-      font-size: 13px;
-      letter-spacing: 0.12em;
-      color: #FFFFFF;
-    }
-
-    .cart-close-btn {
-      background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.6);
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-
-    .cart-close-btn:hover {
-      color: #A894FF;
-    }
-
-    .cart-drawer-body {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .cart-empty-text {
-      font-size: 13px;
-      color: #777777;
-      letter-spacing: 0.04em;
-    }
-
-    .cart-drawer-footer {
-      padding: 20px 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .checkout-btn {
-      width: 100%;
-      padding: 12px 16px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.35);
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.15em;
-      cursor: not-allowed;
-    }
-  </style>
+dialog{border:0;padding:0;margin:0;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;background:#fff;color:#000}
+dialog::backdrop{background:#0003}
+.menu{padding:11px 12px 40px}
+.menu section{padding:28px 20px 0}
+.menu h2{font-size:14px;font-weight:500;margin-bottom:8px}
+.menu p{color:var(--sub);max-width:34ch}
+.menu p+p{margin-top:8px}
+@media(max-width:800px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{height:44vh}
+  main{padding-top:44px}
+}
+</style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <a href="#" class="logo">Z-MART</a>
+<header>
+  <button class="icon" id="open" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M0 4h24M0 12h24M0 20h24"/></svg></button>
+  <a class="logo" href="/" aria-label="Nemro Sibetzer"><svg viewBox="-10 -737 7041 778" aria-hidden="true"><path d="M27 -43 86 -83Q96 -65 112 -65Q123 -65 130 -72Q137 -80 137 -90V-686H191L302 -561L609 -162L605 -177L602 -685H686V1H648L207 -550L218 -524L220 -90Q220 -47 189 -18Q158 12 118 12Q90 12 66 -3Q41 -18 27 -43ZM823 -235Q823 -303 849 -367Q875 -431 927 -473Q979 -515 1055 -515Q1105 -515 1148 -496Q1191 -476 1216 -440Q1242 -403 1242 -355Q1242 -278 1179 -234Q1116 -190 1015 -192L911 -194Q922 -132 960 -98Q997 -65 1059 -65Q1140 -65 1213 -119L1258 -62Q1163 10 1056 10Q982 10 930 -22Q877 -55 850 -110Q823 -166 823 -235ZM1160 -356Q1160 -397 1130 -419Q1101 -441 1060 -441Q1014 -441 980 -414Q946 -386 928 -345Q910 -304 907 -264H1015Q1082 -264 1121 -287Q1160 -310 1160 -356ZM2148 -44Q2134 -18 2112 -4Q2089 11 2059 11Q2012 11 1984 -16Q1957 -44 1957 -92V-350Q1953 -399 1933 -419Q1913 -439 1873 -439Q1833 -439 1802 -420Q1770 -400 1746 -353V1H1664V-337Q1664 -386 1643 -412Q1622 -439 1581 -439Q1540 -439 1505 -416Q1470 -392 1454 -356V1H1372V-350Q1372 -428 1330 -464L1385 -515Q1401 -506 1417 -486Q1433 -467 1443 -442Q1471 -475 1508 -494Q1545 -513 1586 -513Q1630 -513 1667 -491Q1704 -469 1724 -432Q1753 -469 1792 -491Q1831 -513 1874 -513Q1949 -513 1994 -472Q2039 -431 2039 -352V-89Q2039 -78 2046 -70Q2053 -63 2064 -63Q2080 -63 2089 -81ZM2507 -507 2505 -428Q2465 -439 2440 -439Q2393 -439 2367 -417Q2337 -393 2315 -353V1H2233V-353Q2233 -431 2191 -467L2246 -518Q2261 -509 2276 -491Q2292 -473 2302 -450Q2324 -478 2347 -493Q2385 -517 2438 -517Q2467 -517 2507 -507ZM2543 -252Q2543 -327 2576 -388Q2608 -448 2664 -482Q2721 -517 2792 -517Q2863 -517 2920 -483Q2976 -449 3008 -388Q3040 -328 3040 -253Q3040 -178 3008 -118Q2976 -58 2919 -24Q2862 10 2791 10Q2720 10 2664 -24Q2607 -58 2575 -118Q2543 -177 2543 -252ZM2958 -253Q2958 -339 2912 -391Q2867 -443 2792 -443Q2743 -443 2705 -419Q2667 -395 2646 -352Q2625 -309 2625 -253Q2625 -168 2671 -116Q2717 -64 2792 -64Q2867 -64 2912 -116Q2958 -168 2958 -253ZM3400 -166 3469 -196Q3483 -134 3532 -95Q3582 -56 3649 -56Q3719 -56 3764 -96Q3808 -137 3808 -201Q3808 -234 3795 -256Q3782 -279 3750 -299Q3718 -319 3659 -343Q3559 -384 3515 -428Q3471 -473 3471 -533Q3471 -581 3496 -620Q3522 -660 3566 -682Q3610 -705 3664 -705Q3711 -705 3750 -688Q3788 -671 3810 -642Q3833 -612 3833 -577Q3833 -534 3805 -507Q3777 -480 3734 -480Q3721 -480 3714 -481L3720 -549Q3726 -547 3729 -547Q3739 -547 3746 -556Q3754 -564 3754 -576Q3754 -598 3728 -614Q3702 -629 3666 -629Q3620 -629 3586 -602Q3552 -575 3552 -537Q3552 -503 3586 -474Q3620 -444 3690 -415Q3797 -371 3844 -322Q3891 -272 3891 -202Q3891 -139 3859 -88Q3827 -38 3772 -9Q3716 20 3647 20Q3553 20 3485 -32Q3417 -83 3400 -166ZM4115 -63Q4131 -63 4140 -81L4199 -44Q4185 -18 4162 -4Q4140 11 4110 11Q4063 11 4036 -16Q4008 -44 4008 -92V-501H4090V-89Q4090 -78 4097 -70Q4104 -63 4115 -63ZM3996 -650Q3996 -671 4012 -687Q4028 -703 4048 -703Q4069 -703 4086 -687Q4102 -671 4102 -650Q4102 -630 4086 -614Q4069 -598 4048 -598Q4028 -598 4012 -614Q3996 -630 3996 -650ZM4367 4Q4347 2 4322 -4Q4297 -9 4286 -13V-727H4368V-469Q4396 -493 4430 -505Q4465 -517 4502 -517Q4566 -517 4616 -483Q4665 -449 4692 -389Q4719 -329 4719 -254Q4719 -181 4692 -122Q4665 -62 4608 -26Q4550 10 4462 10Q4412 10 4367 4ZM4637 -253Q4637 -312 4618 -355Q4600 -398 4568 -420Q4537 -443 4499 -443Q4457 -443 4415 -413Q4373 -382 4368 -328V-71L4407 -67Q4427 -65 4461 -65Q4555 -65 4596 -117Q4637 -169 4637 -253ZM4799 -235Q4799 -303 4825 -367Q4851 -431 4903 -473Q4955 -515 5031 -515Q5081 -515 5124 -496Q5167 -476 5192 -440Q5218 -403 5218 -355Q5218 -278 5155 -234Q5092 -190 4991 -192L4887 -194Q4898 -132 4936 -98Q4973 -65 5035 -65Q5116 -65 5189 -119L5234 -62Q5139 10 5032 10Q4958 10 4906 -22Q4853 -55 4826 -110Q4799 -166 4799 -235ZM5136 -356Q5136 -397 5106 -419Q5077 -441 5036 -441Q4990 -441 4956 -414Q4922 -386 4904 -345Q4886 -304 4883 -264H4991Q5058 -264 5097 -287Q5136 -310 5136 -356ZM5335 -151V-629H5417V-500H5570V-426H5417V-151Q5417 -115 5432 -90Q5447 -66 5476 -66Q5505 -66 5525 -82Q5545 -99 5556 -127L5620 -86Q5572 10 5476 10Q5406 10 5370 -32Q5335 -75 5335 -151ZM5936 -425H5699V-502H6066V-472L5810 -98L5870 -77Q5923 -60 5972 -60Q5999 -60 6020 -68Q6040 -76 6071 -99L6108 -33Q6071 -5 6041 6Q6011 18 5974 18Q5918 18 5850 -3L5764 -31L5721 31L5658 -17ZM6177 -235Q6177 -303 6203 -367Q6229 -431 6281 -473Q6333 -515 6409 -515Q6459 -515 6502 -496Q6545 -476 6570 -440Q6596 -403 6596 -355Q6596 -278 6533 -234Q6470 -190 6369 -192L6265 -194Q6276 -132 6314 -98Q6351 -65 6413 -65Q6494 -65 6567 -119L6612 -62Q6517 10 6410 10Q6336 10 6284 -22Q6231 -55 6204 -110Q6177 -166 6177 -235ZM6514 -356Q6514 -397 6484 -419Q6455 -441 6414 -441Q6368 -441 6334 -414Q6300 -386 6282 -345Q6264 -304 6261 -264H6369Q6436 -264 6475 -287Q6514 -310 6514 -356ZM7003 -507 7001 -428Q6961 -439 6936 -439Q6889 -439 6863 -417Q6833 -393 6811 -353V1H6729V-353Q6729 -431 6687 -467L6742 -518Q6757 -509 6772 -491Q6788 -473 6798 -450Q6820 -478 6843 -493Q6881 -517 6934 -517Q6963 -517 7003 -507Z"/></svg></a>
+</header>
 
-    <div class="header-actions">
-      <!-- Currency Selector -->
-      <div class="currency-wrapper" id="currency-wrapper">
-        <button
-          type="button"
-          class="currency-btn"
-          id="currency-btn"
-          aria-haspopup="listbox"
-          aria-expanded="false"
-        >
-          <span id="currency-label">USD</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
+<div class="hero" id="hero"></div>
 
-        <ul class="currency-menu" id="currency-menu" role="listbox">
-          <li><button type="button" class="currency-option" data-currency="USD">USD</button></li>
-          <li><button type="button" class="currency-option" data-currency="JPY">JPY</button></li>
-          <li><button type="button" class="currency-option" data-currency="EUR">EUR</button></li>
-        </ul>
-      </div>
+<main>
+  <h1 id="heading"></h1>
+  <div class="grid" id="grid"></div>
+</main>
 
-      <!-- Cart Button -->
-      <button type="button" class="cart-btn" id="cart-btn" aria-label="Open Cart">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-      </button>
-    </div>
-  </header>
+<footer>© 2026 Nemro Sibetzer</footer>
 
-  <!-- Marquee Banner -->
-  <div class="marquee-banner" aria-label="Promotional banner">
-    <div class="marquee-track">
-      <!-- First half -->
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <!-- Duplicate half for seamless -50% loop -->
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-      <span class="marquee-item">Christmas Holiday Sale 35% Off</span>
-    </div>
+<dialog id="menu" aria-label="Menu">
+  <div class="menu">
+    <button class="icon" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M21 3L3 21"/></svg></button>
+    <section>
+      <h2>About</h2>
+      <p>Prints by artists from Japan. Based in Tokyo.</p>
+      <p>The name comes from Nemuro-Shibetsu, a railway station in eastern Hokkaido that closed in 1989.</p>
+    </section>
+    <section>
+      <h2>For artists</h2>
+      <p lang="ja">作品を版画にしたい作家の方は、Xのメッセージからご連絡ください。</p>
+      <p><a href="https://x.com/zmarttokyo" target="_blank" rel="noopener">Message on X</a></p>
+    </section>
   </div>
+</dialog>
 
-  <!-- Main Product Grid -->
-  <main class="grid-container">
-    <div class="product-grid">
-      <div class="product-slot" aria-label="Empty product slot 1">+</div>
-      <div class="product-slot" aria-label="Empty product slot 2">+</div>
-      <div class="product-slot" aria-label="Empty product slot 3">+</div>
-      <div class="product-slot" aria-label="Empty product slot 4">+</div>
-    </div>
-  </main>
+<script>
+/* ============ ここだけ書き換えればOK ============ */
 
-  <!-- Cart Backdrop Overlay -->
-  <div class="cart-overlay" id="cart-overlay"></div>
+const HEADING = "First Edition";      // 見出し
+const HERO = "";                      // 上の大きい写真 例: "hero.jpg"
+const HERO_ALT = "";                  // 写真の説明(英語)
 
-  <!-- Cart Drawer -->
-  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
-    <div class="cart-drawer-header">
-      <span class="cart-title">CART (0)</span>
-      <button type="button" class="cart-close-btn" id="cart-close-btn">CLOSE</button>
-    </div>
+// 作品。{} は灰色の箱。1枚だけにしたいときは {} を消す
+const WORKS = [
+  {},
+  {},
+  {},
+  {},
+];
 
-    <div class="cart-drawer-body">
-      <p class="cart-empty-text">Your cart is empty</p>
-    </div>
+/* 作品を入れるときの書き方(buyはStripeのPayment LinkのURL。空なら買うボタンは出ない)
+  { image: "work1.jpg", title: "作品名", artist: "作家名",
+    edition: "Edition of 30, A4 giclée", price: "¥0,000", buy: "https://buy.stripe.com/..." },
+*/
 
-    <div class="cart-drawer-footer">
-      <button type="button" class="checkout-btn" disabled>CHECKOUT</button>
-    </div>
-  </aside>
-
-  <!-- Interactive JavaScript -->
-  <script>
-    (function () {
-      // Currency dropdown
-      const currencyWrapper = document.getElementById('currency-wrapper');
-      const currencyBtn = document.getElementById('currency-btn');
-      const currencyMenu = document.getElementById('currency-menu');
-      const currencyLabel = document.getElementById('currency-label');
-      const currencyOptions = document.querySelectorAll('.currency-option');
-
-      function setCurrencyMenu(open) {
-        currencyMenu.classList.toggle('is-open', open);
-        currencyBtn.setAttribute('aria-expanded', String(open));
-      }
-
-      currencyBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const isOpen = currencyMenu.classList.contains('is-open');
-        setCurrencyMenu(!isOpen);
-      });
-
-      currencyOptions.forEach(function (option) {
-        option.addEventListener('click', function () {
-          currencyLabel.textContent = option.getAttribute('data-currency');
-          setCurrencyMenu(false);
-        });
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!currencyWrapper.contains(e.target)) {
-          setCurrencyMenu(false);
-        }
-      });
-
-      // Cart drawer
-      const cartBtn = document.getElementById('cart-btn');
-      const cartCloseBtn = document.getElementById('cart-close-btn');
-      const cartDrawer = document.getElementById('cart-drawer');
-      const cartOverlay = document.getElementById('cart-overlay');
-
-      function setCartOpen(open) {
-        cartDrawer.classList.toggle('is-open', open);
-        cartOverlay.classList.toggle('is-open', open);
-        cartDrawer.setAttribute('aria-hidden', String(!open));
-      }
-
-      cartBtn.addEventListener('click', function () {
-        setCartOpen(true);
-      });
-
-      cartCloseBtn.addEventListener('click', function () {
-        setCartOpen(false);
-      });
-
-      cartOverlay.addEventListener('click', function () {
-        setCartOpen(false);
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          setCurrencyMenu(false);
-          setCartOpen(false);
-        }
-      });
-    })();
-  </script>
+/* ============ ここから下はさわらない ============ */
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+$("heading").textContent = HEADING;
+if (HERO) $("hero").append(el("img", { src: HERO, alt: HERO_ALT }));
+for (const w of WORKS) {
+  const frame = el("div", { className: "frame" });
+  if (w.image) frame.append(el("img", { src: w.image, alt: [w.title, w.artist].filter(Boolean).join(", "), loading: "lazy" }));
+  const card = el("article", { className: "work" }, frame);
+  if (w.title) card.append(el("h2", { textContent: w.title }));
+  for (const t of [w.artist, w.edition, w.price]) if (t) card.append(el("p", { textContent: t }));
+  if (w.buy) card.append(el("a", { className: "buy", href: w.buy, textContent: "Buy" }));
+  $("grid").append(card);
+}
+const menu = $("menu");
+$("open").onclick = () => menu.showModal();
+$("close").onclick = () => menu.close();
+menu.onclick = e => { if (e.target === menu) menu.close(); };
+</script>
 </body>
 </html>
